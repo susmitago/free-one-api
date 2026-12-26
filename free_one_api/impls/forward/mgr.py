@@ -13,6 +13,7 @@ from ...models.channel import mgr as channelmgr
 from ...models.key import mgr as apikeymgr
 from ...entities import channel, apikey, request, response, exceptions
 from ...common import randomad
+from ...common import key as keycommon
 from ...models.channel import evaluation
 from . import protocol as protocolmod
 
@@ -447,7 +448,7 @@ class ForwardManager(forwardmgr.AbsForwardManager):
         if auth.startswith("Bearer "):
             auth = auth[7:]
         
-        query_info_str = f"type=query, path={path}, proto={proto}, model={req.model}, id_suffix={resp_id}, channel_name={chan.name}, channel_adpater={chan.adapter.__class__.__name__}, key={auth}"
+        query_info_str = f"type=query, path={path}, proto={proto}, model={req.model}, id_suffix={resp_id}, channel_name={chan.name}, channel_adpater={chan.adapter.__class__.__name__}, key={keycommon.mask_api_key(auth)}"
         
         logging.info(query_info_str)
         

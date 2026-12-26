@@ -8,6 +8,7 @@ from ...models.channel import mgr as channelmgr
 from ...models.database import db
 from ...models.forward import mgr as forwardmgr
 from ...entities import channel, apikey, request, response, exceptions
+from ...common import key as keycommon
 from ..forward import protocol as protocolmod
 
 
@@ -197,13 +198,10 @@ class ForwardAPIGroup(routergroup.APIGroup):
         token = auth[7:]
         
         if token not in self.get_tokens():
-            prefix = token[:8]
-            suffix = token[-4:]
-            mid = "*" * ((51 - len(prefix) - len(suffix)) if (len(prefix) + len(suffix) < 51) else 0)
             return quart.jsonify(
                 {
                     "error": {
-                        "message": "Incorrect API key provided: "+prefix+mid+suffix+". You can find you API key on the admin page of free-one-api, please contact the admin. See documentation for details at https://github.com/RockChinQ/free-one-api",
+                        "message": "Incorrect API key provided: "+keycommon.mask_api_key(token)+". You can find you API key on the admin page of free-one-api, please contact the admin. See documentation for details at https://github.com/RockChinQ/free-one-api",
                         "type": "invalid_request_error",
                         "param": None,
                         "code": "invalid_api_key"
